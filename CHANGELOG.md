@@ -11,7 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - System widget: CPU, memory, and disk use, and the app weighing on the
   machine the most right now, counted with all its helper processes. It reads
-  only while the panel is open (#12).
+  only while the panel is open. It is off by default: add it from **Add
+  widgets** (#12).
 - Batteries: phones paired with GSConnect and connected show their battery
   next to the other devices (#11).
 - To-do reminders: end a task with a time (`Call Ana 15:00`, `Call Ana
@@ -19,7 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that time, once. It stays in the notification list, and clicking it opens
   the panel. The task shows the time. Reminders keep working while the card
   is hidden; ones that came due while the screen was locked notify when you
-  are back, if they are less than a day old.
+  are back, if they are less than a day old. Only today and tomorrow are
+  understood: a task naming another day (`Dentist Monday 10:00`) gets no
+  reminder. Without "at", a day, or am/pm, a time before 7:00 reads as a
+  length of time (`Study 2h`), not a reminder.
 
 ### Fixed
 

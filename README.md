@@ -240,15 +240,16 @@ state machine, and how the glass is rendered.
 ## Roadmap
 
 - [x] Edge-swipe gesture, spring physics, frosted glass
-- [x] Weather, batteries, calendar, to-do, screen time, and Now Playing widgets
+- [x] Weather, batteries, calendar, to-do, screen time, Now Playing, and system widgets
 - [x] Keyboard shortcut, panel button, settings button, left or right edge
 - [x] English and Brazilian Portuguese
 - [x] Opens on the active monitor
 - [x] Hot edge, edit mode, and choosing and ordering widgets
 - [x] UI regression tests on GNOME Shell, in CI
 - [x] GNOME Shell 46 to 51, each tested in CI
-- [ ] **0.6:** more widgets: phone battery (GSConnect), system stats, world clocks, reminders
-- [ ] **0.7:** extensions.gnome.org, AUR, Fedora COPR, `.deb`, and a Rust helper
+- [x] Phone battery (GSConnect), system stats, and to-do reminders
+- [ ] **0.7:** tasks from your online accounts in the To-do card; extensions.gnome.org,
+  AUR, Fedora COPR, `.deb`, and a Rust helper
 
 The [milestones](https://github.com/GabrielGirardi/ledge/milestones) track the
 details. Issues labeled [`good first

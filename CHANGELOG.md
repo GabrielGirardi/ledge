@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-02
+
 ### Added
 
 - System widget: CPU, memory, and disk use, and the app weighing on the
@@ -217,7 +219,8 @@ First preview.
 - Preferences for the screen side, top bar button, shortcut, and weather city.
 - English and Brazilian Portuguese translations. Dates follow `LC_TIME`.
 
-[Unreleased]: https://github.com/GabrielGirardi/ledge/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/GabrielGirardi/ledge/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/GabrielGirardi/ledge/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/GabrielGirardi/ledge/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/GabrielGirardi/ledge/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/GabrielGirardi/ledge/compare/v0.3.1...v0.4.0

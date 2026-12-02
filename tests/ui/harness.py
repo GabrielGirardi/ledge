@@ -95,9 +95,17 @@ class Shell:
     # Queries -------------------------------------------------------------
 
     def _query(self, method, params=None):
-        reply = self.bus.call_sync("org.gnome.Shell", QUERY_PATH, QUERY, method, params,
-                                   GLib.VariantType("(s)"), Gio.DBusCallFlags.NONE, 5000, None)
-        return reply.unpack()[0]
+        # GJS drops a D-Bus call that lands while it sweeps garbage ("Attempting
+        # to call back into JSAPI during the sweeping phase of GC"); the call then
+        # never gets a reply. Queries only read, so asking again is safe.
+        for attempt in range(3):
+            try:
+                reply = self.bus.call_sync("org.gnome.Shell", QUERY_PATH, QUERY, method, params,
+                                           GLib.VariantType("(s)"), Gio.DBusCallFlags.NONE, 3000, None)
+                return reply.unpack()[0]
+            except GLib.Error as e:
+                if attempt == 2 or not e.matches(Gio.io_error_quark(), Gio.IOErrorEnum.TIMED_OUT):
+                    raise
 
     def state(self):
         return json.loads(self._query("GetState"))

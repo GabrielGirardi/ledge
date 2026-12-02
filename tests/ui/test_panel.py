@@ -29,6 +29,16 @@ def tearDownModule():
     shell.stop()
 
 
+def close_preferences():
+    """Waits for the preferences window and closes it, so it does not start
+    up, slowly, during the next test."""
+    prefs = lambda: next((pid for title, pid in shell.state()["windows"] if title == "Ledge"), None)
+    pid = shell.wait_for(prefs, "the preferences window", timeout=20)
+    if pid > 0:
+        os.kill(pid, signal.SIGTERM)
+    shell.wait_for(lambda: prefs() is None, "the preferences window closed", timeout=10)
+
+
 class PanelTest(unittest.TestCase):
     def setUp(self):
         shell.close_panel()
@@ -59,14 +69,14 @@ class PanelTest(unittest.TestCase):
                             f"gear not hit at x{dx:+d}: {shell.pick(x + dx, y)}")
         shell.click(x, y)
         shell.wait_for(lambda: shell.state()["state"] == "CLOSED", "closed after the gear")
+        close_preferences()
 
     def test_gear_opens_the_preferences(self):
         # The preferences run in their own process, against that GNOME's GTK
         # and libadwaita; run.sh fails on any JS error they log.
         shell.open_panel()
         shell.click_target("gear")
-        prefs = lambda: next((pid for title, pid in shell.state()["windows"] if title == "Ledge"), None)
-        os.kill(shell.wait_for(prefs, "the preferences window", timeout=20), signal.SIGTERM)
+        close_preferences()
 
     def test_opens_on_the_monitor_under_the_pointer(self):
         shell.warp(2200, 400)  # monitor 1

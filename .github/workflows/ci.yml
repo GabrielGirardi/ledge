@@ -38,11 +38,11 @@ jobs:
         env:
           DEBIAN_FRONTEND: noninteractive
         run: |
-          # The runner's Azure mirror has been crawling; use the main archive,
-          # and time out and retry anything that stalls.
-          sudo sed -i 's|http://azure.archive.ubuntu.com|http://archive.ubuntu.com|g' \
+          # The runners' regional mirrors (Azure, EC2) have been crawling; use
+          # the main archive, and time out and retry anything that stalls.
+          sudo sed -i -E 's|http://[a-z0-9.-]+\.archive\.ubuntu\.com|http://archive.ubuntu.com|g' \
             /etc/apt/sources.list.d/ubuntu.sources 2>/dev/null || true
-          sudo sed -i 's|http://azure.archive.ubuntu.com|http://archive.ubuntu.com|g' /etc/apt/sources.list || true
+          sudo sed -i -E 's|http://[a-z0-9.-]+\.archive\.ubuntu\.com|http://archive.ubuntu.com|g' /etc/apt/sources.list || true
           printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\n' | sudo tee /etc/apt/apt.conf.d/80-retries
           sudo apt-get update
           sudo -E apt-get install -y --no-install-recommends \

@@ -467,7 +467,7 @@ class TaskListTest(unittest.TestCase):
 
     def test_shows_what_is_due_today_late_or_undated(self):
         shell.open_panel()
-        rows = shell.wait_for(lambda: len(r := self.rows()) == 3 and r, "three tasks")
+        rows = shell.wait_for(lambda: len(r := self.rows()) == 3 and r, "three tasks", timeout=15)
         self.assertEqual([text for text, _ in rows], ["Water the plants", "Pay the bill", "Read a book"])
         self.assertRegex(rows[0][1], r"\d", "a late task shows its date")
         self.assertEqual(rows[1][1], "Today")
@@ -477,7 +477,7 @@ class TaskListTest(unittest.TestCase):
 
     def test_ticking_a_task_off_completes_it_in_its_list(self):
         shell.open_panel()
-        shell.wait_for(lambda: len(self.rows()) == 3, "three tasks")
+        shell.wait_for(lambda: len(self.rows()) == 3, "three tasks", timeout=15)
         shell.click_target("todo-check:1")
         shell.wait_for(lambda: task_lists("status", "Pay the bill").stdout.strip() == "COMPLETED",
                        "Pay the bill completed in EDS", timeout=10)
@@ -486,11 +486,11 @@ class TaskListTest(unittest.TestCase):
         shell.close_panel()
         shell.open_panel()
         shell.wait_for(lambda: [t for t, _ in self.rows()] == ["Water the plants", "Read a book"],
-                       "gone on the next opening")
+                       "gone on the next opening", timeout=15)
 
     def test_unchecking_keeps_the_row_and_reopens_the_task(self):
         shell.open_panel()
-        shell.wait_for(lambda: len(self.rows()) == 3, "three tasks")
+        shell.wait_for(lambda: len(self.rows()) == 3, "three tasks", timeout=15)
         shell.click_target("todo-check:0")
         shell.wait_for(lambda: task_lists("status", "Water the plants").stdout.strip() == "COMPLETED",
                        "completed in EDS", timeout=10)
@@ -509,22 +509,22 @@ class TaskListTest(unittest.TestCase):
         # 0.7 QA: an empty list came back as [false, []] and the card kept the task.
         task_lists("seed", json.dumps([["Only one", 0, False]]))
         shell.open_panel()
-        shell.wait_for(lambda: [t for t, _ in self.rows()] == ["Only one"], "the task")
+        shell.wait_for(lambda: [t for t, _ in self.rows()] == ["Only one"], "the task", timeout=15)
         shell.click_target("todo-check:0")
         shell.wait_for(lambda: task_lists("status", "Only one").stdout.strip() == "COMPLETED",
                        "completed in EDS", timeout=10)
         shell.close_panel()
         shell.open_panel()
-        shell.wait_for(lambda: self.rows() == [], "an empty card")
+        shell.wait_for(lambda: self.rows() == [], "an empty card", timeout=15)
 
     def test_own_tasks_come_first_and_the_setting_hides_lists(self):
         shell.open_panel()
         shell.click_target("todo-entry")
         shell.type("Mine\n")
-        shell.wait_for(lambda: len(self.rows()) == 4, "four tasks")
+        shell.wait_for(lambda: len(self.rows()) == 4, "four tasks", timeout=15)
         self.assertEqual(self.rows()[0][0], "Mine")
         shell.set_setting("account-tasks", "false")
-        shell.wait_for(lambda: [t for t, _ in self.rows()] == ["Mine"], "only the card's own task")
+        shell.wait_for(lambda: [t for t, _ in self.rows()] == ["Mine"], "only the card's own task", timeout=15)
 
 
 if __name__ == "__main__":

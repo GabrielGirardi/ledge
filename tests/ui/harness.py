@@ -120,7 +120,12 @@ class Shell:
         for action in ("disable", "enable"):
             subprocess.run(["gnome-extensions", action, "ledge@gabrielgirardi.github.io"], check=True, env=env)
             time.sleep(0.5)
-        self.wait_for(lambda: self.state()["state"] == "CLOSED", "Ledge back on")
+        def back_on():
+            try:
+                return self.state()["state"] == "CLOSED"
+            except GLib.Error:
+                return False  # not enabled yet: its D-Bus object is not exported
+        self.wait_for(back_on, "Ledge back on", timeout=15)
 
     def set_setting(self, key, value):
         self.gsettings("org.gnome.shell.extensions.ledge", key, value)

@@ -253,9 +253,6 @@ class TodoTest(unittest.TestCase):
         shell.wait_for(lambda: [t["text"] for t in shell.todos()] == ["Charlie"], "only Charlie left")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class WeatherTest(unittest.TestCase):
     AUTOMATIC = "('', 0.0, 0.0)"
@@ -412,3 +409,113 @@ class ScreenTimeTest(unittest.TestCase):
         finally:
             shell.close_panel()
             shell.set_setting("widgets", DEFAULT_WIDGETS)
+
+
+TASK_LISTS = os.path.join(os.path.dirname(__file__), "task_lists.py")
+
+
+def task_lists(*args):
+    """Runs task_lists.py on the test shell's bus and with its private data."""
+    env = dict(os.environ,
+               DBUS_SESSION_BUS_ADDRESS=(STATE_DIR / "bus").read_text().strip(),
+               XDG_CONFIG_HOME=str(STATE_DIR / "config"),
+               XDG_DATA_HOME=str(STATE_DIR / "data"))
+    return subprocess.run([sys.executable, "-I", TASK_LISTS, *args], env=env,
+                          capture_output=True, text=True, timeout=60)
+
+
+def has_ecal():
+    return subprocess.run([sys.executable, "-I", TASK_LISTS, "available"]).returncode == 0
+
+
+@unittest.skipUnless(has_ecal(), "ECal bindings not installed")
+class TaskListTest(unittest.TestCase):
+    def setUp(self):
+        shell.close_panel()
+        (DATA_DIR / "todo.json").unlink(missing_ok=True)
+        seeded = task_lists("seed", json.dumps([
+            ["Water the plants", -2, False],
+            ["Pay the bill", 0, False],
+            ["Book flights", 3, False],
+            ["Read a book", None, False],
+            ["Old chore", 0, True],
+        ]))
+        self.assertEqual(seeded.returncode, 0, seeded.stderr)
+        shell.set_setting("widgets", "['todo']")
+        shell.reload()
+
+    def tearDown(self):
+        shell.close_panel()
+        task_lists("seed", "[]")
+        shell.set_setting("account-tasks", "true")
+        shell.set_setting("widgets", DEFAULT_WIDGETS)
+
+    def rows(self):
+        texts = shell.state()["texts"]
+        return [(texts[f"todo-text:{i}"], texts.get(f"todo-time:{i}", ""))
+                for i in range(10) if f"todo-text:{i}" in texts]
+
+    def test_shows_what_is_due_today_late_or_undated(self):
+        shell.open_panel()
+        rows = shell.wait_for(lambda: len(r := self.rows()) == 3 and r, "three tasks")
+        self.assertEqual([text for text, _ in rows], ["Water the plants", "Pay the bill", "Read a book"])
+        self.assertRegex(rows[0][1], r"\d", "a late task shows its date")
+        self.assertEqual(rows[1][1], "Today")
+        self.assertEqual(rows[2][1], "")
+        self.assertNotIn("todo-trash:0", shell.state()["targets"],
+                         "tasks of a list are not deleted from the card")
+
+    def test_ticking_a_task_off_completes_it_in_its_list(self):
+        shell.open_panel()
+        shell.wait_for(lambda: len(self.rows()) == 3, "three tasks")
+        shell.click_target("todo-check:1")
+        shell.wait_for(lambda: task_lists("status", "Pay the bill").stdout.strip() == "COMPLETED",
+                       "Pay the bill completed in EDS", timeout=10)
+        # It stays put, so the next click lands where the user expects.
+        self.assertEqual(self.rows()[1][0], "Pay the bill")
+        shell.close_panel()
+        shell.open_panel()
+        shell.wait_for(lambda: [t for t, _ in self.rows()] == ["Water the plants", "Read a book"],
+                       "gone on the next opening")
+
+    def test_unchecking_keeps_the_row_and_reopens_the_task(self):
+        shell.open_panel()
+        shell.wait_for(lambda: len(self.rows()) == 3, "three tasks")
+        shell.click_target("todo-check:0")
+        shell.wait_for(lambda: task_lists("status", "Water the plants").stdout.strip() == "COMPLETED",
+                       "completed in EDS", timeout=10)
+        time.sleep(1)
+        shell.click_target("todo-check:0")
+        # While EDS reopens it, the row must not leave and come back.
+        deadline = time.monotonic() + 1.5
+        while time.monotonic() < deadline:
+            self.assertEqual(self.rows()[0][0], "Water the plants")
+            time.sleep(0.05)
+        shell.wait_for(lambda: task_lists("status", "Water the plants").stdout.strip() == "OPEN",
+                       "open again in EDS", timeout=10)
+        self.assertEqual([t for t, _ in self.rows()], ["Water the plants", "Pay the bill", "Read a book"])
+
+    def test_completing_the_last_open_task_empties_the_list(self):
+        # 0.7 QA: an empty list came back as [false, []] and the card kept the task.
+        task_lists("seed", json.dumps([["Only one", 0, False]]))
+        shell.open_panel()
+        shell.wait_for(lambda: [t for t, _ in self.rows()] == ["Only one"], "the task")
+        shell.click_target("todo-check:0")
+        shell.wait_for(lambda: task_lists("status", "Only one").stdout.strip() == "COMPLETED",
+                       "completed in EDS", timeout=10)
+        shell.close_panel()
+        shell.open_panel()
+        shell.wait_for(lambda: self.rows() == [], "an empty card")
+
+    def test_own_tasks_come_first_and_the_setting_hides_lists(self):
+        shell.open_panel()
+        shell.click_target("todo-entry")
+        shell.type("Mine\n")
+        shell.wait_for(lambda: len(self.rows()) == 4, "four tasks")
+        self.assertEqual(self.rows()[0][0], "Mine")
+        shell.set_setting("account-tasks", "false")
+        shell.wait_for(lambda: [t for t, _ in self.rows()] == ["Mine"], "only the card's own task")
+
+
+if __name__ == "__main__":
+    unittest.main()

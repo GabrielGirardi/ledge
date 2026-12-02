@@ -49,7 +49,7 @@ jobs:
             -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold \
             gnome-shell gnome-shell-extension-prefs dbus dbus-user-session \
             python3-gi gir1.2-glib-2.0 gettext libglib2.0-bin \
-            mesa-utils libgl1-mesa-dri evolution-data-server
+            mesa-utils libgl1-mesa-dri evolution-data-server gir1.2-ecal-2.0
       - name: UI tests
         run: |
           export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"

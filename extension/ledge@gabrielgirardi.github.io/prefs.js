@@ -6,6 +6,7 @@ import Gtk from 'gi://Gtk';
 import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 import * as Config from 'resource:///org/gnome/Shell/Extensions/js/misc/config.js';
 
+import {loadTaskLibraries} from './accountTasks.js';
 import {HttpError, newSession, searchPlaces} from './geocode.js';
 import {formatTime, messagesLanguage} from './locale.js';
 import {canSelfUpdate, findUpdate, installUpdate, installedVersion, isNewer} from './updater.js';
@@ -68,6 +69,7 @@ export default class LedgePreferences extends ExtensionPreferences {
         page.add(panel);
 
         page.add(this._widgetsGroup(settings));
+        page.add(this._tasksGroup(settings));
 
         page.add(this._weatherGroup(settings));
         page.add(this._updatesGroup(settings));
@@ -285,6 +287,45 @@ export default class LedgePreferences extends ExtensionPreferences {
                     version.subtitle = _('Could not check for updates. Check your internet connection.');
                 }
             }
+        });
+        return group;
+    }
+
+    /** Whether the To-do card shows the tasks of the user's task lists. */
+    _tasksGroup(settings) {
+        const group = new Adw.PreferencesGroup({title: _('To-do')});
+        const row = new Adw.SwitchRow({
+            title: _('Tasks from your accounts'),
+            subtitle: _('Tasks due today, late, or with no date, from Google, Nextcloud, and other accounts in Settings, and from GNOME To Do'),
+        });
+        settings.bind('account-tasks', row, 'active', Gio.SettingsBindFlags.DEFAULT);
+        group.add(row);
+
+        loadTaskLibraries().then(found => {
+            if (found)
+                return;
+            Gio.Settings.unbind(row, 'active');
+            row.active = false;
+            row.sensitive = false;
+            row.subtitle = _('Your system is missing the library Ledge reads them with');
+            const command = 'sudo apt install gir1.2-ecal-2.0';
+            const hint = new Adw.ActionRow({
+                title: _('On Ubuntu or Zorin, install it, then log out and back in'),
+                subtitle: command,
+                subtitle_selectable: true,
+            });
+            const copy = new Gtk.Button({
+                icon_name: 'edit-copy-symbolic',
+                valign: Gtk.Align.CENTER,
+                css_classes: ['flat'],
+                tooltip_text: _('Copy'),
+            });
+            copy.connect('clicked', () => {
+                copy.get_clipboard().set(command);
+                copy.get_root()?.add_toast?.(new Adw.Toast({title: _('Copied')}));
+            });
+            hint.add_suffix(copy);
+            group.add(hint);
         });
         return group;
     }

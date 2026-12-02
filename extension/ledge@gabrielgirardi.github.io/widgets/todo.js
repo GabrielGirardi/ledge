@@ -6,6 +6,7 @@ import St from 'gi://St';
 
 import {gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
+import {AccountTasks} from '../accountTasks.js';
 import {formatTime, timeLocale} from '../locale.js';
 import {daysFromToday, parseReminder} from '../reminders.js';
 import {cardShell} from './card.js';
@@ -13,18 +14,23 @@ import {VERTICAL} from '../compat.js';
 
 const MAX_LENGTH = 200;
 
-/** "15:00" today, "Tomorrow 09:00", or the date for any other day. */
-function reminderLabel(at) {
+/**
+ * "15:00" today, "Tomorrow 09:00", or the date for any other day. With
+ * `dateOnly`, the day alone: "Today" or the date.
+ */
+function whenLabel(at, dateOnly = false) {
     const date = new Date(at);
-    const time = formatTime(date);
+    const time = dateOnly ? '' : formatTime(date);
     switch (daysFromToday(at)) {
     case 0:
-        return time;
+        return dateOnly ? _('Today') : time;
     case 1:
+        if (dateOnly)
+            return _('Tomorrow');
         /* Translators: a reminder time on the next day, e.g. "Tomorrow 09:00" */
         return _('Tomorrow %s').format(time);
     default:
-        return `${date.toLocaleDateString(timeLocale(), {day: 'numeric', month: 'numeric'})} ${time}`;
+        return `${date.toLocaleDateString(timeLocale(), {day: 'numeric', month: 'numeric'})} ${time}`.trim();
     }
 }
 
@@ -90,6 +96,10 @@ class TaskRow {
         this._time.name = `ledge:todo-time:${index}`;
     }
 
+    /**
+     * `item` is a task of the card's own, or one from a task list (it has a
+     * `list` name). Those are only ticked off here, never deleted.
+     */
     update(item) {
         const escaped = GLib.markup_escape_text(item.text, -1);
         this._label.clutter_text.set_markup(item.done ? `<s>${escaped}</s>` : escaped);
@@ -101,20 +111,43 @@ class TaskRow {
             this._check.remove_style_pseudo_class('checked');
         }
         this._check.accessible_name = item.done ? _('Mark as not done') : _('Mark as done');
-        this._time.visible = Boolean(item.at) && !item.done;
-        if (item.at) {
-            this._time.text = reminderLabel(item.at);
-            if (item.notified)
-                this._time.add_style_pseudo_class('due');
-            else
-                this._time.remove_style_pseudo_class('due');
-        }
+        this._remove.visible = !item.list;
+        if (item.list)
+            this._updateListTask(item);
+        else
+            this._updateOwnTask(item);
+    }
+
+    _updateOwnTask(item) {
+        this._showTime(item.at && !item.done ? whenLabel(item.at) : null, item.notified);
+    }
+
+    _updateListTask(item) {
+        // A date alone is late from the next day; a time, from that time.
+        const late = item.due !== null &&
+            (item.dateOnly ? daysFromToday(item.due) < 0 : item.due <= Date.now());
+        const label = item.due === null || item.done ? null : whenLabel(item.due, item.dateOnly);
+        this._showTime(label, late);
+    }
+
+    _showTime(label, late) {
+        this._time.visible = Boolean(label);
+        if (!label)
+            return;
+        this._time.text = label;
+        if (late)
+            this._time.add_style_pseudo_class('due');
+        else
+            this._time.remove_style_pseudo_class('due');
     }
 }
 
 export class TodoWidget {
-    /** Renders `model`, a TodoModel that outlives the card. */
-    constructor(model) {
+    /**
+     * Renders `model`, a TodoModel that outlives the card, and the tasks of
+     * the user's task lists, unless the `account-tasks` setting is off.
+     */
+    constructor(model, settings) {
         this.actor = cardShell('checkbox-checked-symbolic', _('To-do').toUpperCase());
 
         // Same picking fix as the panel's scroll view: clip on the scroll
@@ -146,7 +179,10 @@ export class TodoWidget {
         this._footer = new St.BoxLayout({style_class: 'ledge-todo-footer'});
         this._summary = new St.Label({style_class: 'ledge-card-sub', x_expand: true, y_align: Clutter.ActorAlign.CENTER});
         this._clear = new St.Button({style_class: 'ledge-link-button', label: _('Clear completed'), can_focus: true, name: 'ledge:todo-clear'});
-        this._clear.connect('clicked', () => this._model.clearDone());
+        this._clear.connect('clicked', () => {
+            this._model.clearDone();
+            this._accounts?.refresh();
+        });
         this._footer.add_child(this._summary);
         this._footer.add_child(this._clear);
         this.actor.add_child(this._footer);
@@ -154,12 +190,40 @@ export class TodoWidget {
         this._model = model;
         this._rows = new Map();
         this._unsubscribe = model.subscribe(() => this._sync());
+
+        this._settings = settings;
+        this._accounts = null;
+        this._settingId = settings.connect('changed::account-tasks', () => this._syncAccounts());
+        this._syncAccounts();
         this._sync();
     }
 
-    /** On opening: reminder labels say "Tomorrow" only until midnight. */
+    _syncAccounts() {
+        const wanted = this._settings.get_boolean('account-tasks');
+        if (wanted && !this._accounts) {
+            this._accounts = new AccountTasks(() => this._sync());
+        } else if (!wanted && this._accounts) {
+            this._accounts.destroy();
+            this._accounts = null;
+            this._sync();
+        }
+    }
+
+    /**
+     * On opening: reminder labels say "Tomorrow" only until midnight, and
+     * tasks ticked off in a task list leave the card.
+     */
     refresh() {
+        this._accounts?.refresh();
         this._sync();
+    }
+
+    _toggle(id) {
+        const listTask = this._accounts?.items.find(item => item.id === id);
+        if (listTask)
+            this._accounts.setDone(id, !listTask.done);
+        else
+            this._model.toggle(id);
     }
 
     _add() {
@@ -182,7 +246,7 @@ export class TodoWidget {
      * next click would toggle that one instead.
      */
     _sync() {
-        const items = this._model.items;
+        const items = [...this._model.items, ...this._accounts?.items ?? []];
         const ids = new Set(items.map(i => i.id));
         for (const [id, row] of this._rows) {
             if (!ids.has(id)) {
@@ -194,7 +258,7 @@ export class TodoWidget {
             let row = this._rows.get(item.id);
             if (!row) {
                 row = new TaskRow(item, {
-                    onToggle: id => this._model.toggle(id),
+                    onToggle: id => this._toggle(id),
                     onRemove: id => this._model.remove(id),
                 });
                 this._rows.set(item.id, row);
@@ -223,6 +287,8 @@ export class TodoWidget {
 
     destroy() {
         this._unsubscribe();
+        this._settings.disconnect(this._settingId);
+        this._accounts?.destroy();
         this.actor.destroy();
     }
 }

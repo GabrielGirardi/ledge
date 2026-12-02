@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ledge\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 01:40-0300\n"
+"POT-Creation-Date: 2026-12-02 10:25-0300\n"
 "PO-Revision-Date: 2026-11-03 20:07-0300\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,92 +31,94 @@ msgstr "Adicionar widgets"
 msgid "Add %s"
 msgstr "Adicionar %s"
 
-#: extension/ledge@gabrielgirardi.github.io/extension.js:139
+#: extension/ledge@gabrielgirardi.github.io/extension.js:143
 msgid "Settings"
 msgstr "Configurações"
 
-#: extension/ledge@gabrielgirardi.github.io/extension.js:151
+#: extension/ledge@gabrielgirardi.github.io/extension.js:155
 msgid "Edit widgets"
 msgstr "Editar widgets"
 
-#: extension/ledge@gabrielgirardi.github.io/extension.js:158
+#: extension/ledge@gabrielgirardi.github.io/extension.js:162
 msgid "Done"
 msgstr "Concluído"
 
-#: extension/ledge@gabrielgirardi.github.io/extension.js:287
+#: extension/ledge@gabrielgirardi.github.io/extension.js:292
 msgid "Reminder from your Ledge to-do list"
 msgstr "Lembrete da sua lista de tarefas do Ledge"
 
-#: extension/ledge@gabrielgirardi.github.io/extension.js:369
+#: extension/ledge@gabrielgirardi.github.io/extension.js:377
 #: extension/ledge@gabrielgirardi.github.io/widgets/screentime.js:19
+#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:26
 msgid "Today"
 msgstr "Hoje"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:27
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:28
 msgid "Panel"
 msgstr "Painel"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:29
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:30
 msgid "Screen side"
 msgstr "Lado da tela"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:30
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:31
 msgid "The panel opens with a two-finger swipe from this touchpad edge"
 msgstr "O painel abre com dois dedos vindo desta borda do touchpad"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:31
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:32
 msgid "Right"
 msgstr "Direita"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:31
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:32
 msgid "Left"
 msgstr "Esquerda"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:38
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:39
 msgid "Hot edge"
 msgstr "Borda ativa"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:39
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:40
 msgid "Push the pointer against the screen edge to open the panel"
 msgstr "Empurre o ponteiro contra a borda da tela para abrir o painel"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:45
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:46
 msgid "Panel button"
 msgstr "Botão no painel"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:46
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:47
 msgid "A button next to your system icons, wherever your bar is"
 msgstr ""
 "Um botão ao lado dos ícones do sistema, onde quer que esteja a sua barra"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:52
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:53
 msgid "Keyboard shortcut (for example <Super>t)"
 msgstr "Atalho de teclado (por exemplo <Super>t)"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:84
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:86
 #: extension/ledge@gabrielgirardi.github.io/widgets/catalog.js:7
 #: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:54
-#: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:203
+#: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:110
+#: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:215
 msgid "Weather"
 msgstr "Clima"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:84
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:86
 msgid "Data from Open-Meteo"
 msgstr "Dados do Open-Meteo"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:87
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:89
 msgid "Location"
 msgstr "Localização"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:90
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:92
 msgid "Use automatic"
 msgstr "Usar automática"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:108
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:110
 msgid "Automatic: where this device is"
 msgstr "Automática: onde este dispositivo está"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:110
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:112
 msgid ""
 "Automatic: the city of your time zone. Turn on Location Services in Settings "
 "› Privacy to use where this device is."
@@ -124,97 +126,131 @@ msgstr ""
 "Automática: a cidade do seu fuso horário. Ative os Serviços de localização "
 "em Configurações › Privacidade para usar onde este dispositivo está."
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:119
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:121
 msgid "Search for a city"
 msgstr "Buscar uma cidade"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:155
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:157
 msgid "Could not search. Check your internet connection."
 msgstr "Não foi possível buscar. Verifique sua conexão com a internet."
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:161
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:163
 msgid "No places found"
 msgstr "Nenhum lugar encontrado"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:205
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:207
 msgid "Updates"
 msgstr "Atualizações"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:209
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:211
 #, javascript-format
 msgid "Version %s"
 msgstr "Versão %s"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:212
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:276
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:214
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:278
 msgid "Check for updates"
 msgstr "Procurar atualizações"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:218
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:220
 msgid "Automatic updates"
 msgstr "Atualizações automáticas"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:219
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:221
 msgid "Install new versions in the background, checking once a day"
 msgstr "Instalar novas versões em segundo plano, verificando uma vez por dia"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:225
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:227
 msgid "Installed by your system or from source code. Update it the same way."
 msgstr "Instalado pelo sistema ou pelo código-fonte. Atualize da mesma forma."
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:242
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:244
 #, javascript-format
 msgid "Version %s is installed. Log out and back in to start using it."
 msgstr ""
 "A versão %s está instalada. Saia e entre de novo na sessão para começar a "
 "usá-la."
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:260
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:262
 #, javascript-format
 msgid "Version %s is available"
 msgstr "A versão %s está disponível"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:261
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:276
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:263
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:278
 msgid "Update"
 msgstr "Atualizar"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:264
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:266
 msgid "Ledge is up to date"
 msgstr "O Ledge está atualizado"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:268
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:270
 msgid "Updating…"
 msgstr "Atualizando…"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:278
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:280
 #, javascript-format
 msgid "GitHub is limiting requests from your network. Try again after %s."
 msgstr ""
 "O GitHub está limitando as consultas da sua rede. Tente de novo depois das "
 "%s."
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:281
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:283
 msgid "GitHub is limiting requests from your network. Try again in an hour."
 msgstr ""
 "O GitHub está limitando as consultas da sua rede. Tente de novo daqui a uma "
 "hora."
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:283
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:285
 #, javascript-format
 msgid "Could not update: %s"
 msgstr "Não foi possível atualizar: %s"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:285
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:287
 msgid "Could not check for updates. Check your internet connection."
 msgstr ""
 "Não foi possível procurar atualizações. Verifique sua conexão com a internet."
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:295
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:296
+#: extension/ledge@gabrielgirardi.github.io/widgets/catalog.js:10
+#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:151
+msgid "To-do"
+msgstr "Tarefas"
+
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:298
+msgid "Tasks from your accounts"
+msgstr "Tarefas das suas contas"
+
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:299
+msgid ""
+"Tasks due today, late, or with no date, from Google, Nextcloud, and other "
+"accounts in Settings, and from GNOME To Do"
+msgstr ""
+"Tarefas para hoje, atrasadas ou sem data, do Google, do Nextcloud e de "
+"outras contas das Configurações, e do Tarefas do GNOME"
+
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:310
+msgid "Your system is missing the library Ledge reads them with"
+msgstr "Falta no seu sistema a biblioteca que o Ledge usa para lê-las"
+
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:313
+msgid "On Ubuntu or Zorin, install it, then log out and back in"
+msgstr "No Ubuntu ou Zorin, instale-a e depois saia e entre de novo"
+
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:321
+msgid "Copy"
+msgstr "Copiar"
+
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:325
+msgid "Copied"
+msgstr "Copiado"
+
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:336
 msgid "Widgets"
 msgstr "Widgets"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:296
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:337
 msgid ""
 "Hidden widgets are not loaded at all. You can also rearrange them from the "
 "panel."
@@ -222,11 +258,11 @@ msgstr ""
 "Widgets escondidos não são carregados. Você também pode reorganizá-los pelo "
 "painel."
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:331
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:372
 msgid "Move up"
 msgstr "Mover para cima"
 
-#: extension/ledge@gabrielgirardi.github.io/prefs.js:332
+#: extension/ledge@gabrielgirardi.github.io/prefs.js:373
 msgid "Move down"
 msgstr "Mover para baixo"
 
@@ -283,11 +319,6 @@ msgstr "Amanhã · %s"
 #: extension/ledge@gabrielgirardi.github.io/widgets/catalog.js:8
 msgid "Batteries"
 msgstr "Baterias"
-
-#: extension/ledge@gabrielgirardi.github.io/widgets/catalog.js:10
-#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:118
-msgid "To-do"
-msgstr "Tarefas"
 
 #: extension/ledge@gabrielgirardi.github.io/widgets/catalog.js:11
 #: extension/ledge@gabrielgirardi.github.io/widgets/screentime.js:40
@@ -370,38 +401,42 @@ msgstr "App usando mais memória"
 msgid "%s CPU · %s"
 msgstr "%s de CPU · %s"
 
+#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:29
+msgid "Tomorrow"
+msgstr "Amanhã"
+
 #. Translators: a reminder time on the next day, e.g. "Tomorrow 09:00"
-#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:25
+#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:31
 #, javascript-format
 msgid "Tomorrow %s"
 msgstr "Amanhã %s"
 
-#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:67
+#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:73
 msgid "Delete task"
 msgstr "Excluir tarefa"
 
-#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:103
+#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:113
 msgid "Mark as not done"
 msgstr "Marcar como não concluída"
 
-#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:103
+#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:113
 msgid "Mark as done"
 msgstr "Marcar como concluída"
 
-#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:136
+#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:169
 msgid "Add a task, e.g. Call Ana 15:00"
 msgstr "Nova tarefa, ex.: Ligar pra Ana 15h"
 
-#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:148
+#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:181
 msgid "Clear completed"
 msgstr "Limpar concluídas"
 
-#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:218
+#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:282
 msgid "All done"
 msgstr "Tudo feito"
 
 #. Translators: tasks finished out of all tasks, e.g. "2 of 5 done"
-#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:221
+#: extension/ledge@gabrielgirardi.github.io/widgets/todo.js:285
 #, javascript-format
 msgid "%d of %d done"
 msgstr "%d de %d feitas"
@@ -443,24 +478,25 @@ msgid "Unavailable"
 msgstr "Indisponível"
 
 #: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:80
+#: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:111
 msgid "Loading…"
 msgstr "Carregando…"
 
-#: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:94
+#: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:92
 msgid "Could not load the weather"
 msgstr "Não foi possível carregar o clima"
 
-#: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:182
+#: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:194
 msgid "Your location"
 msgstr "Sua localização"
 
-#: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:194
+#: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:206
 #, javascript-format
 msgid "City “%s” not found"
 msgstr "Cidade “%s” não encontrada"
 
 #. Translators: condition · daily high and low, e.g. "Rain · high 28° low 17°"
-#: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:215
+#: extension/ledge@gabrielgirardi.github.io/widgets/weather.js:227
 #, javascript-format
 msgid "%s · high %s° low %s°"
 msgstr "%s · máx %s° mín %s°"

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- To-do: tasks from your task lists, from Google, Nextcloud, and other
+  accounts in GNOME Online Accounts, and from GNOME To Do and Evolution. The
+  card shows the ones due today, late, or with no date; checking one off
+  completes it in its list. On Ubuntu and Zorin it needs
+  `sudo apt install gir1.2-ecal-2.0`; the settings say so when it is missing,
+  and can turn the lists off (#14).
+
 ## [0.6.0] - 2026-12-02
 
 ### Added

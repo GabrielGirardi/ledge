@@ -94,6 +94,13 @@ tomorrow; a task that names another day, such as `Dentista segunda 10h`, gets
 no reminder. Without "at", "às", a day, or am/pm, times before 7:00 are read
 as durations (`Estudar 2h`). The list stays on your machine.
 
+The card also shows tasks from your task lists: Google Tasks, Nextcloud, and
+other accounts in GNOME Online Accounts, plus GNOME To Do and Evolution. You
+see the ones due today, the late ones, and the ones with no date; check one
+off and it is completed in its list. On Ubuntu and Zorin this needs one
+package: `sudo apt install gir1.2-ecal-2.0`. You can turn it off in the
+settings.
+
 **⏱️ Screen Time**<br>
 How long you have used your apps today, in the last 7 days, or in the last
 30, with your top four. Longer ranges show a daily average and one bar per
@@ -182,6 +189,7 @@ ledge@gabrielgirardi.github.io`, or open the Extensions app.
 | Panel button | On | Sits next to your system icons, wherever your bar is. |
 | Widgets | All six | Choose and order them here, or with the pencil in the panel. |
 | Keyboard shortcut | `<Super>t` | Any GTK accelerator, for example `<Super><Shift>d`. |
+| Tasks from your accounts | On | Shows tasks from your task lists in the To-do card. Needs `gir1.2-ecal-2.0` on Ubuntu and Zorin. |
 | Automatic updates | Off | Installs new versions in the background. See [Updating](#updating). |
 | Weather location | Automatic | Search for a city by name; results show the state and country. Automatic uses where your device is when Location Services are on (Settings › Privacy), otherwise the city of your time zone. |
 

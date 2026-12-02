@@ -37,6 +37,11 @@
       <default>true</default>
       <summary>Show a top bar button that opens and closes the panel</summary>
     </key>
+    <key name="account-tasks" type="b">
+      <default>true</default>
+      <summary>Show tasks from your task lists in the To-do card</summary>
+      <description>Open tasks due today or earlier, or with no date, from the lists of GNOME Online Accounts, GNOME To Do, and Evolution.</description>
+    </key>
     <key name="auto-update" type="b">
       <default>false</default>
       <summary>Install new versions automatically</summary>
